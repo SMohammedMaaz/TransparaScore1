@@ -176,7 +176,7 @@ def main():
                 with get_db_session() as session:
                     companies = session.query(Company).all()
                     if companies:
-                        company_options = {f"{company.name} ({company.symbol})": company.id for company in companies}
+                        company_options = {f"{company.name} ({company.symbol})": int(company.id) for company in companies}
                         selected_company_name = st.selectbox("Select Company for Analysis", list(company_options.keys()))
                         selected_company_id = company_options[selected_company_name]
                         
@@ -337,7 +337,7 @@ def render_system_status():
             try:
                 # Generate export data
                 export_data = generate_export_data()
-                if export_data:
+                if export_data is not None and len(export_data) > 0:
                     st.download_button(
                         label="💾 Download CSV",
                         data=export_data.to_csv(index=False),
