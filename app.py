@@ -10,10 +10,13 @@ logger = logging.getLogger(__name__)
 # Set page configuration
 st.set_page_config(
     page_title="TransparaScore - Explainable Credit Intelligence",
-    page_icon="📊",
+    page_icon="🏛️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# Import authentication
+from components.auth import check_authentication, render_auth_forms, render_user_menu, init_demo_user, require_auth
 
 # Import components
 from components.dashboard import render_dashboard
@@ -21,6 +24,7 @@ from components.score_viewer import render_score_viewer, render_score_distributi
 from components.feature_importance import render_feature_importance, render_feature_comparison
 from components.news_analysis import render_news_analysis
 from components.alerts import render_alerts
+from components.enhanced_ui import add_custom_css
 from services.scheduler import SchedulerService
 from database.connection import test_connection
 import os
@@ -141,15 +145,29 @@ Model Version: v1.0
 def main():
     """Main application function"""
     
+    # Initialize demo user
+    init_demo_user()
+    
+    # Check authentication
+    if not check_authentication():
+        render_auth_forms()
+        return
+    
     # Initialize services if not already done
     if 'scheduler_service' not in st.session_state:
         st.session_state.scheduler_service = initialize_services()
+    
+    # Add custom CSS for enhanced UI
+    add_custom_css()
     
     # Render header
     render_header()
     
     # Render sidebar and get selected page
     selected_page = render_sidebar()
+    
+    # Render user menu in sidebar
+    render_user_menu()
     
     # Main content area
     if selected_page == "📈 Dashboard Overview":

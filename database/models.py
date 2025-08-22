@@ -167,3 +167,24 @@ class ModelPerformance(Base):
     notes = Column(Text)
     
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+class User(Base):
+    __tablename__ = "users"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(100), unique=True, index=True, nullable=False)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(20), default="user")  # user, analyst, admin
+    
+    # Profile information
+    first_name = Column(String(100))
+    last_name = Column(String(100))
+    department = Column(String(100))
+    
+    # Status
+    is_active = Column(Boolean, default=True)
+    last_login = Column(DateTime(timezone=True))
+    
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
