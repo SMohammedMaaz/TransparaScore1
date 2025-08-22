@@ -51,38 +51,65 @@ def initialize_services():
         return None
 
 def render_header():
-    """Render application header"""
-    col1, col2, col3 = st.columns([2, 1, 1])
+    """Render professional application header"""
+    st.markdown("""
+        <div class="header-container fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2;">
+                <div>
+                    <div class="header-title">🏛️ TransparaScore</div>
+                    <div class="header-subtitle">Real-Time Explainable Credit Intelligence Platform</div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: end; gap: 1rem;">
+                    <div id="system-status" style="font-size: 1.1rem; font-weight: 600;"></div>
+                    <div style="font-size: 1rem; opacity: 0.9;">Last Updated: {}</div>
+                </div>
+            </div>
+        </div>
+    """.format(datetime.now().strftime("%H:%M:%S")), unsafe_allow_html=True)
     
-    with col1:
-        st.title("📊 TransparaScore")
-        st.caption("Real-Time Explainable Credit Intelligence Platform")
-    
-    with col2:
-        # System status indicator
-        scheduler_service = st.session_state.get('scheduler_service')
-        if scheduler_service:
+    # Add system status
+    scheduler_service = st.session_state.get('scheduler_service')
+    if scheduler_service:
+        try:
             job_status = scheduler_service.get_job_status()
             if job_status['status'] == 'running':
-                st.success("🟢 System Online")
+                status_html = '<span style="color: #10b981;">🟢 System Online</span>'
             else:
-                st.warning("🟡 System Initializing")
-        else:
-            st.error("🔴 System Offline")
+                status_html = '<span style="color: #f59e0b;">🟡 System Initializing</span>'
+        except:
+            status_html = '<span style="color: #ef4444;">🔴 System Offline</span>'
+    else:
+        status_html = '<span style="color: #ef4444;">🔴 System Offline</span>'
     
-    with col3:
-        st.metric("Last Updated", datetime.now().strftime("%H:%M:%S"))
+    st.markdown(f"""
+        <script>
+        document.getElementById('system-status').innerHTML = '{status_html}';
+        </script>
+    """, unsafe_allow_html=True)
 
 def render_sidebar():
-    """Render sidebar navigation"""
+    """Render professional sidebar navigation"""
     with st.sidebar:
-        st.image("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMWY3N2I0Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VFM8L3RleHQ+Cjwvc3ZnPg==", width=80)
+        # Logo section
+        st.markdown("""
+            <div style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background: var(--primary-gradient);
+                border-radius: var(--border-radius-lg);
+                color: white;
+                margin-bottom: 2rem;
+                box-shadow: var(--shadow-lg);
+            ">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🏛️</div>
+                <div style="font-size: 1.2rem; font-weight: 700;">TransparaScore</div>
+                <div style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">Credit Intelligence</div>
+            </div>
+        """, unsafe_allow_html=True)
         
-        st.markdown("---")
-        
-        # Navigation menu
+        # Navigation menu with improved styling
         page = st.selectbox(
-            "🧭 Navigate",
+            "🧭 Navigate to Section",
             [
                 "📈 Dashboard Overview",
                 "📊 Credit Scores", 
@@ -90,13 +117,14 @@ def render_sidebar():
                 "📰 News Analysis",
                 "🚨 Alerts & Monitoring",
                 "📋 System Status"
-            ]
+            ],
+            help="Select a section to explore"
         )
         
         st.markdown("---")
         
-        # Quick stats
-        st.subheader("⚡ Quick Stats")
+        # Quick stats with enhanced cards
+        st.subheader("⚡ Quick Statistics")
         
         try:
             from database.connection import get_db_session
@@ -107,37 +135,73 @@ def render_sidebar():
                 score_count = session.query(CreditScore).count()
                 news_count = session.query(NewsItem).count()
                 
-                st.metric("Companies", company_count)
-                st.metric("Credit Scores", score_count)
-                st.metric("News Articles", news_count)
+                # Enhanced metric display
+                st.markdown(f"""
+                    <div style="display: grid; gap: 1rem; margin: 1rem 0;">
+                        <div class="metric-card" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--info-color);">{company_count}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">Companies</div>
+                        </div>
+                        <div class="metric-card" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--success-color);">{score_count}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">Credit Scores</div>
+                        </div>
+                        <div class="metric-card" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--warning-color);">{news_count}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">News Articles</div>
+                        </div>
+                    </div>
+                """, unsafe_allow_html=True)
         
         except Exception as e:
-            st.error("Unable to load stats")
+            st.error("Unable to load statistics")
         
         st.markdown("---")
         
-        # About section
-        st.subheader("ℹ️ About")
+        # About section with better formatting
+        st.subheader("ℹ️ About Platform")
         st.markdown("""
-        **TransparaScore** provides real-time, explainable credit intelligence using:
+            <div style="
+                background: var(--bg-primary);
+                padding: 1.5rem;
+                border-radius: var(--border-radius-lg);
+                border: 1px solid var(--border-color);
+                margin: 1rem 0;
+            ">
+                <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-primary);">TransparaScore Features:</p>
+                <ul style="margin: 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                    <li>📊 Multi-source financial data</li>
+                    <li>🤖 Machine learning models</li>
+                    <li>🔍 SHAP explainability</li>
+                    <li>📰 News sentiment analysis</li>
+                    <li>⚡ Real-time updates</li>
+                </ul>
+            </div>
+        """, unsafe_allow_html=True)
         
-        - 📊 Multi-source financial data
-        - 🤖 Machine learning models
-        - 🔍 SHAP explainability
-        - 📰 News sentiment analysis
-        - ⚡ Real-time updates
-        """)
-        
-        # System information
-        with st.expander("🔧 System Info"):
-            st.code(f"""
-API Keys Configured:
-- Alpha Vantage: {'✅' if os.getenv('ALPHA_VANTAGE_API_KEY') else '❌'}
-- News API: {'✅' if os.getenv('NEWS_API_KEY') else '❌'}
-- Database: {'✅' if os.getenv('DATABASE_URL') else '❌'}
-
-Refresh Interval: 15 minutes
-Model Version: v1.0
+        # System information with better styling
+        with st.expander("🔧 System Information"):
+            api_status = {
+                'Alpha Vantage': '✅' if os.getenv('ALPHA_VANTAGE_API_KEY') else '❌',
+                'News API': '✅' if os.getenv('NEWS_API_KEY') else '❌',
+                'Database': '✅' if os.getenv('DATABASE_URL') else '❌'
+            }
+            
+            st.markdown("""
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <strong>API Status:</strong>
+                    </div>
+            """, unsafe_allow_html=True)
+            
+            for api, status in api_status.items():
+                st.markdown(f"• {api}: {status}")
+            
+            st.markdown("""
+                **System Info:**
+                • Refresh: 15 minutes
+                • Model: v1.0
+                • Environment: Development
             """)
         
         return page
