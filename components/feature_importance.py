@@ -29,11 +29,19 @@ def render_feature_importance(company_id: int):
             return
         
         company = session.query(Company).filter(Company.id == company_id).first()
+        
+        if not company:
+            st.error("Company not found.")
+            return
+            
+        # Extract company name while in session to avoid DetachedInstanceError
+        company_name = company.name
+        latest_score_value = latest_score.credit_score
     
-    st.subheader(f"🔍 Feature Analysis: {company.name}")
+    st.subheader(f"🔍 Feature Analysis: {company_name}")
     
     # SHAP values visualization
-    render_shap_analysis(explanations, latest_score.credit_score)
+    render_shap_analysis(explanations, latest_score_value)
     
     # Feature details table
     render_feature_details(explanations, company_id)

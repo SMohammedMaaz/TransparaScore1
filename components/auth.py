@@ -39,7 +39,7 @@ def get_current_user():
         'role': st.session_state.get('user_role', 'user')
     }
 
-def create_user(username: str, email: str, password: str, role: str = 'user') -> bool:
+def create_user(username: str, email: str, password: str, role: str = 'user') -> tuple[bool, str]:
     """Create a new user account"""
     try:
         with get_db_session() as session:
@@ -422,21 +422,6 @@ def render_auth_forms():
                 else:
                     st.error("❌ Please fill in all fields")
         
-        # Demo credentials card
-        st.markdown("""
-            <div class="demo-card">
-                <div class="demo-title">🎯 Demo Account</div>
-                <div class="demo-credentials">
-                    <div><span class="demo-label">Email:</span> <span class="demo-value">demo@transparascore.com</span></div>
-                </div>
-                <div class="demo-credentials">
-                    <div><span class="demo-label">Password:</span> <span class="demo-value">demo123</span></div>
-                </div>
-                <div style="margin-top: 1rem; color: #64748b; font-size: 0.9rem;">
-                    Use these credentials to explore the platform
-                </div>
-            </div>
-        """, unsafe_allow_html=True)
     
     else:  # Sign Up
         st.markdown("""

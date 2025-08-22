@@ -1,0 +1,89 @@
+🚀 Full Hackathon Project Package – TransparaScore
+1. Project Overview
+
+Project Name: TransparaScore – Financial Trust & Credit Risk Transparency
+
+Tagline: “Explainable AI for Smarter, Safer, Transparent Finance”
+
+Domain: FinTech / AI / Data Transparency
+
+Hackathon Goal: Build a credit risk scoring system that is explainable, bias-free, and real-time—empowering banks, fintechs, and individuals.
+
+2. Problem Statement
+
+Today, credit scores & financial risk models are:
+
+Opaque (Black-box AI) → Users can’t understand why they were approved/rejected.
+
+Biased → Models sometimes discriminate against gender, region, or socio-economic status.
+
+Static → Don’t adapt to real-time signals like cash flow, alternative income sources.
+
+Limited to structured data → Unused signals in unstructured data (emails, PDFs, bank docs) go to waste.
+
+👉 There is a need for a transparent, fair, and explainable credit risk model that integrates structured + unstructured data.
+
+3. Solution
+
+TransparaScore: An AI-powered credit scoring platform that:
+
+✅ Uses structured financial data (transactions, loans, income, repayment history).
+
+✅ Extracts insights from unstructured data (bank statements, tax PDFs, news sentiment).
+
+✅ Provides Explainable AI (XAI) → shows why a score was given.
+
+✅ Ensures Fairness → removes gender/regional bias via fairness constraints.
+
+✅ Offers a real-time dashboard for lenders, regulators, and end-users.
+
+4. Target Users
+
+Banks / NBFCs → Risk assessment & loan approvals
+
+FinTech Startups → Micro-credit, BNPL, alternative lending
+
+Regulators → Transparency in financial scoring
+
+End Users → Understanding their creditworthiness & improving it
+
+5. Key Features (MVP → Advanced)
+MVP (Hackathon Deliverable)
+
+Upload structured + unstructured financial data.
+
+ML model generates Credit Risk Score (0–100).
+
+Explainability via SHAP/LIME (feature importance).
+
+Streamlit dashboard showing:
+
+Score
+
+Top reasons (positive & negative)
+
+Recommended next steps
+
+Dockerized deployment + simple REST API.
+
+Advanced (Future)
+
+Alternative data sources (mobile recharge, utility bills).
+
+Fairness module (detects/removes bias).
+
+Alerts for unusual transactions (fraud check).
+
+Multilingual explanations for end-users.
+
+6. Unique Selling Points (USPs)
+
+Not a Black Box → Full transparency
+
+Bias Mitigation → Ensures fairness
+
+Hybrid Data Support → Structured + unstructured inputs
+
+Actionable Insights → Helps users improve their score
+
+Plug-and-Play → API-ready for banks/fintechs
